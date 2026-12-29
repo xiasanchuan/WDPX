@@ -15,7 +15,7 @@ Sections
   1 main table (Table 1)       price, overstatement, structure ratios, unsold cells, HHI
   2 policy (Table 3)           ignore / exclude / model, crossover kappa
   3 who is displaced (Table 2) + noise floor (independent runs) + individual instability
-  4 checks of Propositions 2 and 3, calibration statistics (P_b/|S_b|, soft neighbours)
+  4 checks of Propositions 2 and 4, calibration statistics (P_b/|S_b|, soft neighbours)
   5 budget sensitivity, 6 market structure, 7 exact / MIQP, 8 scale, 9 SB with seeds, 10 dSB steps
 """
 import argparse
@@ -291,6 +291,48 @@ def noise(X, L):
     return out
 
 
+def misspec_diagnostic(D, L):
+    # Stored objective components also cover runs with no saved winner vector.
+    L += ["### 4b. Proposition 4 diagnostic on heuristic allocations (N = 100000)", "",
+          "| true kappa | factor | loss (%) | right side (%) | within right side |",
+          "|---|---|---|---|---|"]
+    agg = defaultdict(lambda: defaultdict(list))
+    n = 100000
+
+    def add(r, kt, fac):
+        feasible = [x for x in D.find(n=n, s=r["s"], form="border", kappa=kt) if x["ok"]]
+        if not feasible:
+            return
+        b = max(feasible, key=lambda x: x["obj"])
+        score = r["obj_eval"] if fac else r["obj"]
+        best = b["obj"]
+        if score > best + 1e-6:
+            raise ValueError("True-strength reference is dominated by " + r["inst"])
+        exposure_diff = r["ext_loss"]/r["kappa"] - b["ext_loss"]/kt
+        kh = r["kappa"] if fac else 0.0
+        agg[kt][fac].append((100*(best-score)/best, 100*abs(kh-kt)*abs(exposure_diff)/best))
+
+    for kt in (0.3, 0.5, 0.8):
+        for seed in range(1,6):
+            ri = D.one(n=n, s=seed, form="border", kappa=kt, method="ignore", budget=300, seed=0)
+            if ri is not None:
+                add(ri, kt, 0.0)
+            if seed <= 3:
+                for fac in (0.5, 0.75, 1.25, 1.5):
+                    r = D.one(n=n, s=seed, form="border", kappa=round(kt*fac,6),
+                              method=f"misspec_t{kt:g}", budget=300, seed=0)
+                    if r is not None and r.get("obj_eval") is not None:
+                        add(r, kt, fac)
+    for kt in sorted(agg):
+        for fac in sorted(agg[kt]):
+            v = agg[kt][fac]
+            loss, bnd = [x[0] for x in v], [x[1] for x in v]
+            held = sum(x[0] <= x[1] + 1e-9 for x in v)
+            L.append(f"| {kt:g} | {fac:g} | {fmt(*ms(loss), nd=3)} | {fmt(*ms(bnd), nd=3)} | {held}/{len(v)} |")
+    L += ["", "This comparison uses heuristic allocations and excludes factor 1. "
+              "It does not certify optimality.", ""]
+
+
 def checks(X, per, L):
     D = X.D
     # Proposition 2: L(A_k) and w(A_k) non-increasing in k (exact for optimal allocations)
@@ -307,42 +349,7 @@ def checks(X, per, L):
                     worst = max(worst, (b - a) / a)
     L += [f"{nv} violations of monotonicity out of {tot} adjacent-kappa comparisons "
           f"(largest relative violation {100 * worst:.3f}%).", ""]
-    # Proposition 3: realized misspecification loss vs bound
-    L += ["### 4b. Proposition 3: realized loss vs bound (N = 1e5, % of best at the true kappa)", "",
-          "| true kappa | factor | realized loss | bound |kh-k| |L(A_kh)-L(A_k)| | bound holds |",
-          "|---|---|---|---|---|"]
-    rs = [r for r in D.R if r["method"].startswith("misspec_t") and r["ok"] and r.get("obj_eval") is not None]
-    n, T = 100000, 300
-    agg = defaultdict(lambda: defaultdict(list))
-    for r in rs:
-        kt = float(r["method"][len("misspec_t"):])
-        s = r["s"]
-        fb, sb, _ = X.best(n, s, kt)
-        sel = D.sel(r)
-        if fb is None or sel is None:
-            continue
-        I = X.inst(n, s)
-        best = max(fb, r["obj_eval"])
-        fac = round(r["kappa"] / kt, 3)
-        agg[kt][fac].append((100 * (best - r["obj_eval"]) / best,
-                             100 * abs(r["kappa"] - kt) * abs(I.L1(sel) - I.L1(sb)) / best))
-    for kt in sorted({float(r["method"][len("misspec_t"):]) for r in rs}):
-        for s in range(1, 6):
-            ri = D.one(n=n, s=s, form="border", kappa=kt, method="ignore", budget=T)
-            fb, sb, _ = X.best(n, s, kt)
-            if ri is None or fb is None or D.sel(ri) is None:
-                continue
-            I = X.inst(n, s)
-            si = D.sel(ri)
-            agg[kt][0.0].append((100 * (fb - ri["obj"]) / fb, 100 * kt * abs(I.L1(si) - I.L1(sb)) / fb))
-    for kt in sorted(agg):
-        for fac in sorted(agg[kt]):
-            v = agg[kt][fac]
-            loss, bnd = [x[0] for x in v], [x[1] for x in v]
-            held = sum(x[0] <= x[1] + 1e-9 for x in v)
-            L.append(f"| {kt:g} | {fac:g} | {fmt(*ms(loss), nd=3)} | {fmt(*ms(bnd), nd=3)} | {held}/{len(v)} |")
-    L += ["", "The bound is exact for optimal allocations; with heuristic allocations a violation "
-              "signals that A_kh is not optimal at kh.", ""]
+    misspec_diagnostic(D, L)
     # calibration: P_b/|S_b| and soft neighbours
     L += ["### 4c. Calibration statistics (kappa ~ delta * P_b/|S_b|)", "",
           "| N | soft neighbours per bid | mean perimeter (all bids) | P/|S| naive winners mean | median | "
@@ -456,22 +463,19 @@ def fig_main(per, rows, noise_floor, A):
 def budget(X, L):
     D = X.D
     n = 100000
-    Ts = sorted({bnum(r["budget"]) for r in D.R if r["n"] == n and r["method"] == "ignore_qils"
-                 and r["seed"] == 0 and r["kappa"] in (0.3, 0.5, 1.0) and r["s"] <= 3})
-    if len(Ts) < 2:
-        return
+    Ts = (75, 150, 300, 1200)
     L += ["## 5. Budget sensitivity (N = 1e5, instances 1-3)", "",
-          "Price measured with the given budget only: (max(f_two(T), f_naive(T)) - f_naive(T)) / max(...). "
+          "Ignore and the two-phase method run separately at each budget. Price: (max(f_two(T), f_naive(T)) - f_naive(T)) / max(...). "
           "Gap = two-phase at T vs best found by any method.", "",
           "| kappa | " + " | ".join(f"price @ {T:g} s" for T in Ts) + " | " +
           " | ".join(f"gap @ {T:g} s" for T in Ts) + " |", "|---|" + "---|" * (2 * len(Ts))]
     for k in (0.3, 0.5, 1.0):
         pr, gp = defaultdict(list), defaultdict(list)
         for s in (1, 2, 3):
-            fb = X.best(n, s, k)[0]
+            fb = D.best.get((n, s, "border", k))
             for T in Ts:
-                ri = D.one(n=n, s=s, form="border", kappa=k, method="ignore", budget=T)
-                rt = D.one(n=n, s=s, form="border", kappa=k, method="ignore_qils", budget=T)
+                ri = D.one(n=n, s=s, form="border", kappa=k, method="ignore", budget=T, seed=0)
+                rt = D.one(n=n, s=s, form="border", kappa=k, method="ignore_qils", budget=T, seed=0)
                 if ri and rt:
                     top = max(ri["obj"], rt["obj"])
                     pr[T].append(100 * (top - ri["obj"]) / top)
@@ -607,7 +611,7 @@ def exact(X, L):
                 if not bnds:
                     continue
                 ub = min(bnds)
-            fb = X.best(n, s, k)[0]
+            fb = D.best.get((n, s, "border", k))
 
             def gap(method):
                 h = [x["obj"] for x in D.find(n=n, s=s, form="border", kappa=k, method=method) if x["ok"]]

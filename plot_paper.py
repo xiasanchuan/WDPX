@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 WD = ROOT / "code" / "wdpx"
 sys.path.insert(0, str(WD))
-from analyze_v2 import D2, KAPPAS, fig_main, plot_struct, noise
+from analyze_v2 import D2, KAPPAS, fig_main, plot_struct
 from analyze_paper import misspec
 from make_figs_v3 import fig4, fig5
 import matplotlib.pyplot as plt
@@ -26,7 +26,16 @@ def main():
             rows.append({k: (int(v) if k == "N" else float(v) if v else None)
                          for k,v in row.items() if k != "best_methods"})
     assert len(rows) == 16
-    fig_main({}, rows, noise(x, []), output)
+    # The second-seed winning sets are absent. Plot the archived mean and
+    # sample SD of the five paired runs at each tested strength (section 3b).
+    section = (archive/"tables_v2.md").read_text(encoding="utf-8").split("### 3b.", 1)[1].split("## 4.", 1)[0]
+    turnover = {}
+    for line in section.splitlines():
+        if line.startswith("| 0."):
+            fields = line.split("|")
+            turnover[float(fields[1])] = tuple(map(float, fields[3].split("±")))
+    assert set(turnover) == {0.1, 0.2, 0.3, 0.5} and all(len(x) == 2 for x in turnover.values())
+    fig_main({}, rows, turnover, output)
     # Figure 6 uses the printed means. These are rounded to three decimal
     # places for rho and two for the loss. Do not impute instance observations.
     text = (archive/"tables_v2.md").read_text(encoding="utf-8")
@@ -51,7 +60,7 @@ def main():
     names = [p.name for p in (ROOT/"results"/"figures").glob("*.png")]
     assert len(names)==7 and all((output/n).is_file() for n in names)
     print("Redrew seven figures in",output)
-    print("Figure 6 uses rounded archived means. See README.md for provenance.")
+    print("Figures 4 and 6 use rounded archived statistics. See README.md for provenance.")
 
 if __name__ == "__main__":
     main()

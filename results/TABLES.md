@@ -66,9 +66,9 @@ Column headings give the ratio of assumed to true interference strength. Three i
 
 | True κ | 0 | 0.5 | 0.75 | 1 | 1.25 | 1.5 |
 |---|---|---|---|---|---|---|
-| 0.3 | 3.25 ± 0.11 | 2.30 ± 0.05 | 1.06 ± 0.10 | 0.07 ± 0.07 | 0.69 ± 0.08 | 2.35 ± 0.06 |
-| 0.5 | 17.15 ± 0.24 | 9.66 ± 0.30 | 1.70 ± 0.05 | 0.13 ± 0.11 | 1.03 ± 0.03 | 2.38 ± 0.19 |
-| 0.8 | 51.44 ± 0.36 | 11.44 ± 0.62 | 1.49 ± 0.30 | 0.13 ± 0.03 | 0.81 ± 0.05 | 1.83 ± 0.17 |
+| 0.3 | 3.25 ± 0.11 | 2.30 ± 0.05 | 1.06 ± 0.10 | 0.07 ± 0.07 | 0.69 ± 0.08 | 2.35 ± 0.05 |
+| 0.5 | 17.15 ± 0.24 | 9.66 ± 0.30 | 1.70 ± 0.05 | 0.13 ± 0.11 | 1.03 ± 0.02 | 2.38 ± 0.19 |
+| 0.8 | 51.44 ± 0.36 | 11.44 ± 0.62 | 1.49 ± 0.30 | 0.13 ± 0.03 | 0.81 ± 0.05 | 1.83 ± 0.16 |
 
 ## Table 6. Gaps (%) to optima or upper bounds
 
@@ -78,7 +78,7 @@ Each start receives 60 s. For uncertified problems the gap uses the tightest Gur
 |---|---|---|---|---|---|---|---|---|
 | 100 | 0.2 | 5/5 | 0 | 0.00 | 0.01 | 0.00 | 0.00 | 1.12 |
 | 100 | 0.5 | 5/5 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 19.69 |
-| 100 | 1.0 | 5/5 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 57.38 |
+| 100 | 1.0 | 5/5 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 57.37 |
 | 200 | 0.2 | 5/5 | 1 | 0.00 | 1.58 | 0.00 | 0.00 | 1.36 |
 | 200 | 0.5 | 5/5 | 3 | 0.10 | 0.10 | 0.10 | 0.00 | 21.74 |
 | 200 | 1.0 | 5/5 | 2 | 0.12 | 0.00 | 0.00 | 0.00 | 74.68 |
@@ -113,7 +113,7 @@ Columns are grouped by κ. Each start and RLS receive 60 s through 10,000 bids a
 
 ## Table 8. Search budget sensitivity at 100,000 bids
 
-Both price and gap use percentages. The gap compares one naive-start run to the best result across methods and budgets. Three instances per row.
+Ignore and the two-phase method each run separately at every budget. Gap uses a common reference for each instance and strength. Entries are mean percentages across three instances. [Run-level calculations](../verification/table8.csv).
 
 | κ | Price 75 s | Price 150 s | Price 300 s | Price 1200 s | Gap 75 s | Gap 150 s | Gap 300 s | Gap 1200 s |
 |---|---|---|---|---|---|---|---|---|
@@ -127,24 +127,24 @@ Three seeds per strength, 100,000 bids and 300 s per run.
 
 | Perturbation | κ = 0.5 | κ = 0.8 | Mean |
 |---|---|---|---|
-| Random insertion, 1 bid | 99.91 ± 0.08 | 99.94 ± 0.05 | 99.93 |
+| Random insertion, 1 bid | 99.90 ± 0.08 | 99.94 ± 0.05 | 99.92 |
 | Local insertion, 3 bids | 98.80 ± 0.04 | 98.59 ± 0.06 | 98.70 |
 | Local destruction, 3 bids | 99.00 ± 0.11 | 98.62 ± 0.18 | 98.81 |
 | Local destruction, 6 bids | 99.12 ± 0.17 | 98.55 ± 0.02 | 98.84 |
-| Mixed insertion/destruction, 3 bids | 99.22 ± 0.12 | 99.05 ± 0.09 | 99.13 |
+| Mixed insertion/destruction, 3 bids | 99.22 ± 0.12 | 99.04 ± 0.09 | 99.13 |
 
 ## Table 10. Solver gaps (%) and GPU run times (s)
 
-One instance per size. Stochastic results average three seeds. Parentheses give time for the best GPU configuration. CPU heuristics and polished GPU runs use 300 s, Gurobi 1800 s and CP-SAT 600 s.
+One instance per size. Stochastic results average three seeds. Parentheses give time for the best GPU configuration. The 300 s budget includes that configuration and local search. The other seven configurations are outside the budget. Gurobi and CP-SAT were scheduled for positive interference only up to 100,000 bids. CPU heuristics and polished GPU runs use 300 s, Gurobi 1800 s and CP-SAT 600 s.
 
 | N | κ | dSB | SA | CP-SAT | Gurobi | dSB + ILS | SA + ILS | Ignore | Two-phase |
 |---|---|---|---|---|---|---|---|---|---|
 | 10000 | 0 | 18.4 (1.5) | 16.2 (1.8) | 2.85 | **0.00** | 1.62 | 2.20 | 0.08 | 0.07 |
 | 10000 | 0.2 | 16.3 (2.0) | 14.1 (2.3) | 14.37 | 5.54 | 0.72 | 1.13 | 0.68 | **0.29** |
-| 10000 | 0.5 | 22.1 (1.8) | 18.1 (2.3) | 10.81 | 29.98 | 0.55 | **0.23** | 17.36 | 0.43 |
+| 10000 | 0.5 | 22.1 (1.8) | 18.1 (2.3) | 10.80 | 29.97 | 0.55 | **0.23** | 17.36 | 0.43 |
 | 100000 | 0 | 20.3 (3.8) | 17.7 (3.5) | 4.17 | 1.01 | 2.08 | 2.08 | **0.06** | 0.10 |
 | 100000 | 0.2 | 18.2 (8.9) | 15.3 (8.6) | 27.93 | 27.26 | 0.64 | 0.74 | 0.65 | **0.04** |
-| 100000 | 0.5 | 23.5 (9.0) | 19.1 (8.6) | 14.14 | 29.47 | 0.25 | 0.21 | 17.35 | **0.14** |
-| 500000 | 0 | 20.7 (39) | 18.2 (38) | 12.82 | 6.64 | 2.47 | 2.36 | 0.20 | **0.04** |
+| 100000 | 0.5 | 23.5 (9.0) | 19.0 (8.6) | 14.14 | 29.47 | 0.25 | 0.21 | 17.35 | **0.14** |
+| 500000 | 0 | 20.7 (39) | 18.2 (38) | 12.82 | 6.63 | 2.47 | 2.36 | 0.20 | **0.04** |
 | 500000 | 0.2 | 18.5 (70) | 15.8 (69) | — | — | 1.43 | 1.42 | 0.52 | **0.19** |
 | 500000 | 0.5 | 23.0 (70) | 18.8 (69) | — | — | **0.14** | 0.19 | 16.27 | 0.22 |

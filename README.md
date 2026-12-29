@@ -18,6 +18,8 @@ python verification/reproduce.py
 
 Compare the output with [summary.txt](verification/summary.txt). The [crossover data](verification/crossings.csv) give a mean loss of 13.34% across five 100,000-bid markets. The [paired comparisons](verification/paired.csv) use three of those markets at κ = 0.5. Average losses are 12.17% for the better simple rule, 1.70% with costs set 25% too low, and 1.03% with costs set 25% too high.
 
+Run `python verification/audit.py` to reproduce the [51 Proposition 4 checks](verification/prop4.csv), [nine separate search-error controls](verification/phi1_controls.csv), [36 budget comparisons](verification/table8.csv) and [Table 8 means](verification/table8_means.csv). See [definitions and data provenance](verification/README.md#proposition-4-and-table-8).
+
 ## Restore the experiment files and redraw the figures
 
 Run these commands once in a fresh checkout. Allow about 2 GB of free space for extraction, in addition to the checkout and the Python environment. The input files are split into numbered parts. Keep all parts together in `data/`. The first command verifies the checksums and reconstructs the files in `code/wdpx/paper_out/`. It stops if that directory already exists.
@@ -29,7 +31,7 @@ python verification/check_results.py
 python plot_paper.py
 ```
 
-The new plots go to `recreated/figures/`. Original figures and tables stay in `results/`. The exact appearance of plots can vary with fonts and Matplotlib versions. Figure 6 uses rounded means from the archived table.
+The new plots go to `recreated/figures/`. Original figures and tables stay in `results/`. The exact appearance of plots can vary with fonts and Matplotlib versions. Figure 4 uses archived run-to-run means and standard deviations. Figure 6 uses rounded means from the archived table.
 
 ## Where to find each result
 
@@ -49,8 +51,8 @@ The new plots go to `recreated/figures/`. Original figures and tables stay in `r
 
 The archive preserves 1,145 solver records, 327 payment records, 154 RLS records, 471 saved bid selections, 18 GPU state files, solver and driver logs, and 21 pairs of instance and interference files. The instances on disk range from 500 to 1,000,000 bids. For smaller instances the archive contains results and generator code. Machine-specific directory prefixes and license messages were removed from the public logs and records.
 
-* **Objective values and allocations.** The best recorded objective is available for all 80 main comparisons. The matching winning set is unavailable for 13 of 40 comparisons at 10,000 bids and 24 of 40 at 100,000 bids. The numerical checks score the stored objectives. The plot script reads the original aggregate statistics for Figures 1, 2 and 4, and computes the run-to-run series from the paired selections. The Figure 3 map uses saved winning sets. Figures 5 and 7 use solver records.
+* **Objective values and allocations.** The best recorded objective is available for all 80 main comparisons. The matching winning set is unavailable for 13 of 40 comparisons at 10,000 bids and 24 of 40 at 100,000 bids. The numerical checks score the stored objectives. The plot script reads the original aggregate statistics for Figures 1, 2 and 4, including the run-to-run means and sample standard deviations in section 3b of the archived report. The second-seed winning sets are unavailable. The Figure 3 map uses saved winning sets. Figures 5 and 7 use solver records.
 * **Other archived summaries.** Only aggregate results survive for the market structure sweep, the extended GPU step study and some payment-window comparisons. The original tables include these results. The full payment vectors are unavailable. The experiment drivers retain the corresponding job definitions.
-* **Reanalysis.** The original analysis scripts select the best allocation for which a winning set can be read. Running those scripts on the partial set of vectors can produce different descriptive statistics and omit experiments without raw inputs. Use [the archived tables](results/TABLES.md) for the paper values and [the verification notes](verification/README.md) for the denominators and comparison sets.
+* **Reanalysis.** Statistics requiring winning sets use the best available selection. The Proposition 4 diagnostic and Table 8 use all eligible objective records. Running those scripts on the partial set of vectors can produce different descriptive statistics and omit experiments without raw inputs. Use [the archived tables](results/TABLES.md) for the paper values and [the verification notes](verification/README.md) for the denominators and comparison sets.
 
 The [MIT license](LICENSE) covers the project code. CHILS, RLS and commercial solvers are separate dependencies governed by their own licenses.
