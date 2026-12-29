@@ -1,0 +1,83 @@
+Crossing N=10000: mean k, mean loss %, sd, min, max 0.44680 12.92885 0.47847 12.56510 13.76380
+Policy N=10000 k=0.1 I/E/fixed I (%) 0.05389 32.80850 0.05389
+Policy N=10000 k=0.2 I/E/fixed I (%) 0.59297 26.23219 0.64167
+Policy N=10000 k=0.3 I/E/fixed I (%) 3.28758 19.89760 3.37049
+Policy N=10000 k=0.4 I/E/fixed I (%) 9.23665 14.89460 9.29932
+Policy N=10000 k=0.5 I/E/fixed I (%) 17.84650 11.22967 17.87218
+Policy N=10000 k=0.6 I/E/fixed I (%) 28.01101 8.33717 28.08070
+Policy N=10000 k=0.8 I/E/fixed I (%) 52.19106 5.13530 52.23810
+Policy N=10000 k=1.0 I/E/fixed I (%) 77.95934 3.15328 78.46834
+Crossing N=100000: mean k, mean loss %, sd, min, max 0.45970 13.34092 0.08743 13.24629 13.45880
+Policy N=100000 k=0.1 I/E/fixed I (%) 0.10231 33.93721 0.10231
+Policy N=100000 k=0.2 I/E/fixed I (%) 0.63863 27.46572 0.64438
+Policy N=100000 k=0.3 I/E/fixed I (%) 3.20509 21.17125 3.24665
+Policy N=100000 k=0.4 I/E/fixed I (%) 8.79332 15.96092 8.81745
+Policy N=100000 k=0.5 I/E/fixed I (%) 17.03548 12.12554 17.16829
+Policy N=100000 k=0.6 I/E/fixed I (%) 27.30884 9.19956 27.33902
+Policy N=100000 k=0.8 I/E/fixed I (%) 51.31403 5.46253 51.27017
+Policy N=100000 k=1.0 I/E/fixed I (%) 77.71329 3.20361 77.67106
+Matched markets at 0.5: Ignore, Exclude, better simple, 25% under, 25% over (%) 17.15233 12.16658 12.16658 1.69696 1.02513
+At 0.23: min and max product, mean gap (%) 0.19689 0.19895 1.02248
+Changes in surplus, revenue and welfare (points of W0) 19.52657 -7.72072 11.80585
+VCG 100 0.2 negative I 4/5, rev I E M, net I E M, rel, nominal 0.94253 0.76975 0.82980 -0.06553 0.08346 0.05662 0.88079 0.99253
+VCG 100 0.5 negative I 4/5, rev I E M, net I E M, rel, nominal 0.94253 0.76975 0.77283 -0.25003 0.08346 0.08038 0.82139 0.85322
+VCG 100 1.0 negative I 4/5, rev I E M, net I E M, rel, nominal 0.94253 0.76975 0.76975 -0.55754 0.08346 0.08346 0.81820 0.85322
+VCG 200 0.2 negative I 5/5, rev I E M, net I E M, rel, nominal 0.91738 0.68589 0.74644 -0.08003 0.04232 0.10256 0.81415 0.98255
+VCG 200 0.5 negative I 5/5, rev I E M, net I E M, rel, nominal 0.91738 0.68589 0.70827 -0.32402 0.04232 0.05048 0.77229 0.80696
+VCG 200 1.0 negative I 5/5, rev I E M, net I E M, rel, nominal 0.91738 0.68589 0.66556 -0.73065 0.04232 0.07161 0.72484 0.75502
+VCG 300 0.2 negative I 4/5, rev I E M, net I E M, rel, nominal 0.85873 0.66363 0.76816 -0.03894 0.05136 0.07192 0.89683 0.96971
+VCG 300 0.5 negative I 5/5, rev I E M, net I E M, rel, nominal 0.85873 0.66363 0.70917 -0.30927 0.05136 0.03052 0.82753 0.77669
+VCG 300 1.0 negative I 5/5, rev I E M, net I E M, rel, nominal 0.85873 0.66363 0.66165 -0.75981 0.05136 0.06117 0.77147 0.73797
+VCG 10000 0.2 negative I 0/5, rev I E M, net I E M, rel, nominal 0.66686 0.44425 0.65185 0.16084 0.16996 0.18078 0.97768 0.98839
+VCG 10000 0.5 negative I 5/5, rev I E M, net I E M, rel, nominal 0.66384 0.44419 0.58923 -0.09548 0.16994 0.10261 0.88803 0.80907
+VCG 10000 1.0 negative I 5/5, rev I E M, net I E M, rel, nominal 0.66539 0.44426 0.51614 -0.52561 0.16997 0.11808 0.77614 0.68116
+VCG 100000 0.5 negative I 3/3, rev I E M, net I E M, rel, nominal 0.66628 0.42880 0.58908 -0.09605 0.17575 0.09922 0.88414 0.81289
+Local error (%) ignore -12.91061
+Local error (%) exclude -5.38240
+Local error (%) model -3.30235
+Certified cases, matches, mean and max gap (%) 52.00000 46.00000 0.07532 1.04966
+RLS large cases, maximum reported time to best, min and max outer times 42.00000 297.31900 450.03420 451.12272
+Gaps N=100 k=0.2 single, both (if run), RLS 0.00000 0.00000 -0.00000
+Gaps N=100 k=0.5 single, both (if run), RLS 0.00000 0.00000 -0.00000
+Gaps N=100 k=1.0 single, both (if run), RLS 0.00000 0.00000 -0.00000
+Gaps N=200 k=0.2 single, both (if run), RLS 0.00000 0.00000 -0.00000
+Gaps N=200 k=0.5 single, both (if run), RLS 0.09895 0.09895 -0.00000
+Gaps N=200 k=1.0 single, both (if run), RLS 0.11768 0.00000 0.00000
+Gaps N=300 k=0.2 single, both (if run), RLS 0.66936 0.37652 0.00000
+Gaps N=300 k=0.5 single, both (if run), RLS 0.00000 0.00000 0.00000
+Gaps N=300 k=1.0 single, both (if run), RLS 0.07889 0.00000 0.00000
+Gaps N=500 k=0.2 single, both (if run), RLS 0.16316 0.16316 -0.00001
+Gaps N=500 k=0.5 single, both (if run), RLS 0.45295 0.45295 -0.00001
+Gaps N=500 k=1.0 single, both (if run), RLS 0.00000 0.00000 -0.00000
+Gaps N=1000 k=0.2 single, both (if run), RLS 0.53050 0.53050 1.26153
+Gaps N=1000 k=0.5 single, both (if run), RLS 0.07673 0.00000 0.32409
+Gaps N=1000 k=1.0 single, both (if run), RLS 0.00000 0.00000 -0.58028
+Gaps N=2000 k=0.2 single, both (if run), RLS 0.21825 0.18565 2.82215
+Gaps N=2000 k=0.5 single, both (if run), RLS 0.43892 0.00000 2.66625
+Gaps N=2000 k=1.0 single, both (if run), RLS 0.57896 0.00000 1.28689
+Gaps N=10000 k=0.1 single, both (if run), RLS 0.00000 0.00000 6.97603
+Gaps N=10000 k=0.2 single, both (if run), RLS 0.05786 0.05786 5.97802
+Gaps N=10000 k=0.3 single, both (if run), RLS 0.00000 0.00000 5.42051
+Gaps N=10000 k=0.4 single, both (if run), RLS 0.11220 0.00000 5.47334
+Gaps N=10000 k=0.5 single, both (if run), RLS 0.18792 0.03286 5.80926
+Gaps N=10000 k=0.6 single, both (if run), RLS 0.09503 0.00000 5.46582
+Gaps N=10000 k=0.8 single, both (if run), RLS 0.19662 0.00000 5.43848
+Gaps N=10000 k=1.0 single, both (if run), RLS 0.48887 0.00000 5.44021
+Gaps N=100000 k=0.1 single, both (if run), RLS 0.02806 0.02806 9.47750
+Gaps N=100000 k=0.2 single, both (if run), RLS 0.00806 0.00806 8.19532
+Gaps N=100000 k=0.3 single, both (if run), RLS 0.04452 0.04452 7.70133
+Gaps N=100000 k=0.4 single, both (if run), RLS 0.00138 0.00138 7.52821
+Gaps N=100000 k=0.5 single, both (if run), RLS 0.11209 0.05649 7.05310
+Gaps N=100000 k=0.6 single, both (if run), RLS 0.06352 0.02390 7.52075
+Gaps N=100000 k=0.8 single, both (if run), RLS 0.10579 0.00000 7.79852
+Gaps N=100000 k=1.0 single, both (if run), RLS 0.24089 0.00000 7.61349
+Gaps N=500000 k=0.2 single, both (if run), RLS 0.00000 10.38232
+Gaps N=500000 k=0.5 single, both (if run), RLS 0.20512 8.54266
+Lost bid and bidder % at 0.1 26.74052 21.74598
+Lost bid and bidder % at 0.2 36.77846 30.47449
+Lost bid and bidder % at 0.3 65.24907 56.04352
+Lost bid and bidder % at 0.4 81.07599 71.88215
+Lost bid and bidder % at 0.5 87.58087 79.43127
+Lost bid and bidder % at 0.6 90.92303 83.51155
+Lost bid and bidder % at 0.8 93.66438 87.33922
+Lost bid and bidder % at 1.0 94.74483 89.30460

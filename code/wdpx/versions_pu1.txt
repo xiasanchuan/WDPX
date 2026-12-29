@@ -1,0 +1,9 @@
+== pu1 x86_64
+Python 3.12.15
+NumPy 2.3.5 | SciPy 1.16.3 | Numba 0.68.0
+OR-Tools 9.15.6755
+PyTorch 2.14.1+cu130 | CUDA 13.0
+Gurobi 14.0.0
+../wdp_pilot/CHILS: 5159527 (2026-04-15)
+../wdp_pilot/CHILS_PU1: 5159527 (2026-04-15)
+RLS: cd01daf (2026-05-11)
